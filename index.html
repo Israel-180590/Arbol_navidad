@@ -3,12 +3,110 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width= device-width, initial-scale=1.0">
-    <title> Felices Fiestas</title>
-    <link rel="stylesheet" href="./style.css" </head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felices Fiestas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
 
 <body>
     <canvas id="escena"></canvas>
+    <div id="base-nieve"></div>
+
+    <!-- Marco Navideño Dorado y Carmesí (inspirado en tu imagen) -->
+    <svg id="marco-navideno" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+        <defs>
+            <!-- Degradado metálico dorado para el borde -->
+            <linearGradient id="oroMarco" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="25%" stop-color="#ca8a04" />
+                <stop offset="50%" stop-color="#fde047" />
+                <stop offset="75%" stop-color="#a16207" />
+                <stop offset="100%" stop-color="#fef08a" />
+            </linearGradient>
+
+            <!-- Degradado rojo carmesí profundo -->
+            <linearGradient id="rojoNavidad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#991b1b" />
+                <stop offset="50%" stop-color="#dc2626" />
+                <stop offset="100%" stop-color="#7f1d1d" />
+            </linearGradient>
+
+            <!-- Degradado para campanas doradas -->
+            <linearGradient id="oroCampana" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#92400e" />
+                <stop offset="30%" stop-color="#fde047" />
+                <stop offset="60%" stop-color="#eab308" />
+                <stop offset="100%" stop-color="#78350f" />
+            </linearGradient>
+
+            <filter id="sombraMarco" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.85" />
+            </filter>
+        </defs>
+
+        <!-- Fondo rojo exterior en el borde -->
+        <path d="M0,0 H1920 V1080 H0 Z M48,48 V1032 H1872 V48 Z" fill="url(#rojoNavidad)" fill-rule="evenodd" />
+
+        <!-- Cinta roja ondulada en el lateral derecho -->
+        <path d="M1320,0 C1520,40 1620,260 1580,540 C1550,760 1530,960 1640,1080 L1920,1080 L1920,0 Z"
+            fill="url(#rojoNavidad)" stroke="url(#oroMarco)" stroke-width="8" filter="url(#sombraMarco)" />
+
+        <!-- Borde festoneado dorado interior -->
+        <path d="M 32,32 
+                 Q 150,62 270,32 Q 390,62 510,32 Q 630,62 750,32 Q 870,62 990,32 Q 1110,62 1230,32 Q 1350,62 1470,32 Q 1590,62 1710,32 Q 1810,55 1888,32
+                 Q 1858,150 1888,270 Q 1858,390 1888,510 Q 1858,630 1888,750 Q 1858,870 1888,990 L 1888,1048
+                 Q 1770,1018 1650,1048 Q 1530,1018 1410,1048 Q 1290,1018 1170,1048 Q 1050,1018 930,1048 Q 810,1018 690,1048 Q 570,1018 450,1048 Q 330,1018 210,1048 Q 110,1022 32,1048
+                 Q 62,930 32,810 Q 62,690 32,570 Q 62,450 32,330 Q 62,210 32,90 Z" fill="none" stroke="url(#oroMarco)"
+            stroke-width="14" stroke-linejoin="round" filter="url(#sombraMarco)" />
+
+        <!-- Adorno superior derecho: Sartas de perlas doradas -->
+        <path d="M1680,10 C1620,250 1630,520 1750,820" fill="none" stroke="#fde047" stroke-width="6"
+            stroke-dasharray="1 14" stroke-linecap="round" />
+        <path d="M1740,10 C1670,290 1690,600 1840,940" fill="none" stroke="#facc15" stroke-width="7"
+            stroke-dasharray="1 16" stroke-linecap="round" />
+
+        <!-- Ramas de pino en esquina superior derecha -->
+        <g filter="url(#sombraMarco)">
+            <path d="M1670,220 C1560,180 1460,210 1370,260" stroke="#14532d" stroke-width="18" stroke-linecap="round" />
+            <path d="M1670,220 C1560,180 1460,210 1370,260" stroke="#16a34a" stroke-width="10" stroke-dasharray="4 8"
+                stroke-linecap="round" />
+            <path d="M1690,230 C1620,120 1550,60 1460,25" stroke="#14532d" stroke-width="18" stroke-linecap="round" />
+            <path d="M1690,230 C1620,120 1550,60 1460,25" stroke="#22c55e" stroke-width="10" stroke-dasharray="4 8"
+                stroke-linecap="round" />
+            <path d="M1700,250 C1760,360 1810,480 1850,600" stroke="#14532d" stroke-width="18" stroke-linecap="round" />
+            <path d="M1700,250 C1760,360 1810,480 1850,600" stroke="#16a34a" stroke-width="10" stroke-dasharray="4 8"
+                stroke-linecap="round" />
+        </g>
+
+        <!-- Campanas doradas -->
+        <g transform="translate(1675, 255)" filter="url(#sombraMarco)">
+            <!-- Campana izquierda -->
+            <g transform="rotate(18)">
+                <path d="M-45,0 C-45,-35 45,-35 45,0 L65,95 C65,115 -65,115 -65,95 Z" fill="url(#oroCampana)"
+                    stroke="#fef08a" stroke-width="2" />
+                <ellipse cx="0" cy="98" rx="64" ry="16" fill="#78350f" />
+                <circle cx="0" cy="104" r="14" fill="#fde047" />
+            </g>
+            <!-- Campana derecha -->
+            <g transform="translate(45, 10) rotate(-14)">
+                <path d="M-45,0 C-45,-35 45,-35 45,0 L65,95 C65,115 -65,115 -65,95 Z" fill="url(#oroCampana)"
+                    stroke="#fef08a" stroke-width="2" />
+                <ellipse cx="0" cy="98" rx="64" ry="16" fill="#78350f" />
+                <circle cx="0" cy="104" r="14" fill="#fde047" />
+            </g>
+            <!-- Lazo dorado superior -->
+            <path d="M15,-15 C-35,-55 -65,-10 -10,0 Z" fill="url(#oroCampana)" stroke="#fef08a" stroke-width="2" />
+            <path d="M25,-15 C75,-55 105,-10 50,0 Z" fill="url(#oroCampana)" stroke="#fef08a" stroke-width="2" />
+            <path d="M10,0 L-20,65 L0,55 L15,68 L22,5 Z" fill="url(#oroCampana)" />
+            <path d="M30,0 L60,65 L40,55 L25,68 L18,5 Z" fill="url(#oroCampana)" />
+            <rect x="8" y="-20" width="24" height="22" rx="6" fill="#fde047" stroke="#92400e" stroke-width="2" />
+        </g>
+    </svg>
+
     <script src="./script.js"></script>
 </body>
 
